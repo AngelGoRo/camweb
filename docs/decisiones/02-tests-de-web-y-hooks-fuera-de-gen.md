@@ -1,4 +1,4 @@
-# 0002 — Tests de la web y de los hooks fuera de las apps de GEN
+# 02 — Tests de la web y de los hooks fuera de las apps de GEN
 
 **Fecha:** 2026-11-25 · **Estado:** aceptada
 

@@ -59,7 +59,7 @@ Reglas:
     ```bash
     python3 Tests/Hooks/test_bloquear_commit_en_main.py
     ```
-  - Ver `docs/decisiones/0002-tests-fuera-de-gen.md`.
+  - Ver `docs/decisiones/02-tests-de-web-y-hooks-fuera-de-gen.md`.
 - Los tests **no deben depender de las cámaras reales, de Internet ni de credenciales**: usar datos simulados.
 
 ## 4. Flujo obligatorio antes de cada `git push`
@@ -82,7 +82,7 @@ Seguir estos pasos **en este orden**. Si alguno falla, parar, explicar el proble
 - Ante la duda sobre si algo es sensible, preguntar al usuario antes de hacer commit.
 
 ## 6. Git
-- **Nunca commit en `main`**: cada cambio va en una rama propia que se sube y se integra con un pull request. Lo vigila el hook `.claude/hooks/bloquear_commit_en_main.py` (ver `docs/decisiones/0001-no-commits-en-main.md`).
+- **Nunca commit en `main`**: cada cambio va en una rama propia que se sube y se integra con un pull request. Lo vigila el hook `.claude/hooks/bloquear_commit_en_main.py` (ver `docs/decisiones/01-todo-cambio-va-por-rama-y-pull-request.md`).
 - Commits pequeños, cada uno con un solo propósito, con mensaje en **español**.
 - **No hacer push** si el usuario no lo pide (y siempre pasando por la sección 4).
 - No reescribir la historia de `main` (`push --force`, `rebase` de commits ya subidos).

@@ -1,4 +1,4 @@
-# 0001 — No hacer commits en `main`: todo cambio va por rama y pull request
+# 01 — No hacer commits en `main`: todo cambio va por rama y pull request
 
 **Fecha:** 2026-11-25 · **Estado:** aceptada
 
