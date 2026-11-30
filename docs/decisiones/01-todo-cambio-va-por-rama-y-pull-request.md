@@ -1,4 +1,4 @@
-# 0001 — No hacer commits en `main`: todo cambio va por rama y pull request
+# 01 — No hacer commits en `main`: todo cambio va por rama y pull request
 
 **Fecha:** 2026-11-25 · **Estado:** aceptada
 
@@ -27,7 +27,7 @@ es `main`. Flujo resultante:
 
 1. crear una rama (`git switch -c <nombre>`),
 2. hacer allí los commits,
-3. seguir el flujo de la sección 4 de `CLAUDE.md` (compilar, tests, revisión),
+3. pasar las comprobaciones de la skill `/subir` (compilar, tests, revisión),
 4. subir la rama y abrir un pull request contra `main`.
 
 Tests del hook: `Tests/Hooks/test_bloquear_commit_en_main.py`.
