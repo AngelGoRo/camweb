@@ -13,13 +13,13 @@
 #   ./compile.sh                               -> todas las fases, DEBUG y RELEASE
 #
 # Resultado: CMake/Build/<SO>/<target>/<debug|release>/
-# Log completo: GENFramework/linux_outfile.log
+# Log completo: genframework/linux_outfile.log
 # --------------------------------------------------------------------
 
 set -e
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-GEN_COMPILE_DIR="$APP_DIR/../../Common/Scripts/compile"
+GEN_COMPILE_DIR="$APP_DIR/../../genframework/Common/Scripts/compile"
 
 cd "$GEN_COMPILE_DIR"
 # Se invoca con "bash" porque compile.bash de GEN no tiene permiso de ejecución.

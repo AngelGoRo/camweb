@@ -6,15 +6,16 @@ CamWeb es un visor de las cámaras Securitas Direct de casa, escrito en C++ con 
 - El acceso es **solo para el usuario** (dueño de las cámaras).
 - Además de que funcione, el objetivo es **aprender** (ver sección 8).
 
-### Ubicación dentro de GEN
-GEN es un espacio de trabajo formado por varios repositorios (`Common`, `GEN`, `ThirdPartyLibraries`, `Examples`, `Tests`, `Utilities`…), y las aplicaciones viven dentro de él. CamWeb sigue ese paradigma:
+### Ubicación respecto a GEN
+GEN es un espacio de trabajo formado por varios repositorios (`Common`, `GEN`, `ThirdPartyLibraries`, `Examples`, `Tests`, `Utilities`…). CamWeb **no vive dentro de GEN**, sino en una carpeta hermana, junto a las demás aplicaciones:
 ```
-/home/angel/proyectos/GENFramework/
-├── Common/  GEN/  ThirdPartyLibraries/  Examples/   ← GEN (no se modifica desde aquí)
-└── Apps/
-    └── CamWeb/                                       ← este repositorio (git propio → GitHub)
+/home/angel/proyectos/
+├── genframework/                                    ← GEN (no se modifica desde aquí)
+│   └── Common/  GEN/  ThirdPartyLibraries/  Examples/  …
+└── apps/
+    └── camweb/                                      ← este repositorio (git propio → GitHub)
 ```
-CamWeb localiza GEN con rutas relativas (`GEN_DIRECTORY "../../.."` en `CMake/CMakeLists.txt`), así que **no se debe mover de `Apps/CamWeb`**. No se modifican ficheros de GEN; si algo de GEN parece un bug, avisar al usuario.
+CamWeb localiza GEN con rutas relativas (`GEN_DIRECTORY "../../../genframework"` en `CMake/CMakeLists.txt` y `../../genframework/...` en `compile.sh`), así que **debe quedarse en `apps/camweb`, al lado de `genframework`**. Si se mueve alguna de las dos carpetas, hay que actualizar esas dos rutas. No se modifican ficheros de GEN; si algo de GEN parece un bug, avisar al usuario.
 
 Estructura:
 - `Sources/` — código de la aplicación (`CamWeb*.cpp/.h`).
@@ -25,13 +26,13 @@ Estructura:
 - `docs/` — documentación y decisiones (sección 7).
 
 ## 2. Compilación
-Se compila con los **scripts oficiales de GEN** (`GENFramework/Common/Scripts/compile/compile.py`), no con `cmake --build`. `compile.sh` es un envoltorio que les pasa nuestro `listapp.txt`:
+Se compila con los **scripts oficiales de GEN** (`genframework/Common/Scripts/compile/compile.py`), no con `cmake --build`. `compile.sh` es un envoltorio que les pasa nuestro `listapp.txt`:
 ```bash
 ./compile.sh INTEL64 DEBUG                  # CMAKE + COMPILE + TEST, Linux x64, debug
 ./compile.sh COMPILE INTEL64 DEBUG camweb   # solo recompilar camweb
 ```
 - Fases: `CMAKE`, `COMPILE`, `TEST`. Modos: `DEBUG`, `RELEASE`. Si no se indican, hace todas las fases en ambos modos.
-- Binario: `CMake/Build/Linux/intel64/debug/camweb`. Log completo: `GENFramework/linux_outfile.log`.
+- Binario: `CMake/Build/Linux/intel64/debug/camweb`. Log completo: `genframework/linux_outfile.log`.
 - Al terminar, el script indica errores y el número de warnings de cada app.
 - `listapp.txt` define qué apps hay y en qué plataformas compilan (`"ruta" "nombre" "PLATAFORMAS"`, rutas relativas a este repositorio). Al crear una app de tests, se añade ahí.
 - El servidor arranca con TLS (certificados de ejemplo), así que se prueba en `https://127.0.0.1:8080` (`curl -k`).
