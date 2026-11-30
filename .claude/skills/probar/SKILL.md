@@ -14,7 +14,7 @@ Ejecutar desde la raíz del repo, en este orden. Anotar el resultado de cada pas
 3. **Web**: `cd Tests/Web && npm ci && npx playwright test`.
    - Si falta Chromium: `npx playwright install chromium`.
    - Contra el servidor real (opcional, con camweb arrancado): `CAMWEB_URL=https://127.0.0.1:8080 npx playwright test`.
-4. **Hooks**: `for t in Tests/Hooks/test_*.py; do python3 "$t"; done`.
+4. **Hooks**: `fallos=0; for t in Tests/Hooks/test_*.py; do python3 "$t" || { echo "FALLO: $t"; fallos=$((fallos+1)); }; done; echo "Ficheros con fallos: $fallos"`. Un fichero falla si su código de salida no es 0.
 5. **Integración**: si existe `Tests/Integration/`, compilarla y ejecutarla.
 
 ## Resumen
