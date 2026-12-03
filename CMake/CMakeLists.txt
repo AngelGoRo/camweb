@@ -27,12 +27,20 @@ option(XTRACE_NOINTERNET_FEATURE                                "No need for tra
 option(XSERIALIZABLE_JSON_FEATURE                               "Serializable JSON"                                       ON ) 
                     
 option(DIO_FEATURE                                              "Input/Output"                                            ON )
-option(DIO_PING_NATIVE_FEATURE                                  "Ping Native"                                             ON )  
-option(DIO_PUBLICINTERNETIP_FEATURE                             "Public Internet IP"                                      ON )
-option(DIO_CHECKCONNECTIONS_FEATURE                             "Check Connections"                                       ON )
-option(DIO_NETWORKTIMEPROTOCOL_FEATURE                          "Network Time Protocol"                                   ON )
-option(DIO_DYNDNS_FEATURE                                       "DynDNS"                                                  ON )
+#option(DIO_PING_NATIVE_FEATURE                                  "Ping Native"                                             ON )  
+#option(DIO_PUBLICINTERNETIP_FEATURE                             "Public Internet IP"                                      ON )
+#option(DIO_CHECKCONNECTIONS_FEATURE                             "Check Connections"                                       ON )
+#option(DIO_NETWORKTIMEPROTOCOL_FEATURE                          "Network Time Protocol"                                   ON )
+#option(DIO_DYNDNS_FEATURE                                       "DynDNS"                                                  ON )
 option(DIO_WEBSERVER_FEATURE                                    "Web Server"                                              ON )
+# El servidor web usa clases del cliente web (cabeceras HTTP, MD5). Antes las activaban las opciones de Internet.
+option(DIO_WEBCLIENT_FEATURE                                    "Web Client"                                              ON )
+
+# TLS 1.3, el único que acepta el servidor (HTTPS). Antes lo activaba DIO_PUBLICINTERNETIP_FEATURE.
+option(DIO_STREAMTLS_FEATURE                                    "Data Input/Output Stream TLS"                            ON )
+
+# X11 lo activa el gestor de procesos (que usa el servidor web); camweb no maneja ventanas.
+option(LINUX_X11_FEATURE                                        "Linux X11"                                               OFF)
     
 option(APPFLOW_FEATURE                                          "Application Flow modules"                                ON )
 option(APPFLOW_CONSOLE_FEATURE                                  "Application Flow Console"                                ON )
@@ -40,14 +48,14 @@ option(APPFLOW_LOG_FEATURE                                      "Application Flo
 option(APPFLOW_EXTENDED_FEATURE                                 "Application Flow Extended"                               ON )  
 option(APPFLOW_EXTENDED_APPLICATIONHEADER_FEATURE               "Application Flow Extended Aplication Header"             ON )  
 option(APPFLOW_EXTENDED_APPLICATIONSTATUS_FEATURE               "Application Flow Extended Aplication Status"             ON )  
-option(APPFLOW_EXTENDED_INTERNETSTATUS_FEATURE                  "Application Flow Extended Internet Status"               ON )  
+#option(APPFLOW_EXTENDED_INTERNETSTATUS_FEATURE                  "Application Flow Extended Internet Status"               ON )  
 option(APPFLOW_WEBSERVER_FEATURE                                "Application Flow Web Server"                             ON )
               
 option(APPFLOW_CFG_GENERAL_FEATURE                              "Application Flow CFG General"                            ON )
 option(APPFLOW_CFG_LOG_FEATURE                                  "Application Flow CFG LOG"                                ON )
 option(APPFLOW_CFG_CHECKRESOURCESHARDWARE_FEATURE               "Application Flow CFG Check Resorces HW"                  ON )  
-option(APPFLOW_CFG_INTERNETSERVICES_FEATURE                     "Application Flow CFG Internet services"                  ON )
-option(APPFLOW_CFG_DYNDNSMANAGER_FEATURE                        "Application Flow CFG DynDNS Manager"                     ON )
+#option(APPFLOW_CFG_INTERNETSERVICES_FEATURE                     "Application Flow CFG Internet services"                  ON )
+#option(APPFLOW_CFG_DYNDNSMANAGER_FEATURE                        "Application Flow CFG DynDNS Manager"                     ON )
 option(APPFLOW_CFG_WEBSERVER_FEATURE                            "Application Flow CFG Web Server"                         ON )
 
 

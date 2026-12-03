@@ -23,6 +23,12 @@ en otro proyecto, que se conectará a camweb y mostrará sus datos.
 camweb sigue siendo una app de consola, sin los módulos gráficos de GEN. Aunque la página
 sea visual, quien la dibuja es el navegador; el servidor solo envía datos por la red.
 
+También se desactivan en `CMake/CMakeLists.txt` las opciones de GEN que no hacen falta por
+ahora: X11 (ventanas), ping, IP pública, comprobación de conexiones, hora por Internet (NTP)
+y DynDNS. Quedan comentadas para poder recuperarlas, salvo X11, que se pone a `OFF` porque
+GEN la activa por su cuenta. `DIO_WEBCLIENT_FEATURE` y `DIO_STREAMTLS_FEATURE` pasan a ser
+explícitas: el servidor las necesita y antes llegaban a través de las opciones quitadas.
+
 ## Por qué
 Evita arreglar en GEN algo que el servidor no necesita. La página también se puede abrir
 desde el navegador del móvil, si el móvil puede conectarse al servidor.
