@@ -28,8 +28,12 @@ ahora: X11 (ventanas), ping, IP pública, comprobación de conexiones, hora por 
 y DynDNS. Quedan comentadas para poder recuperarlas, salvo X11, que se pone a `OFF` porque
 GEN la activa por su cuenta. `DIO_WEBCLIENT_FEATURE` y `DIO_STREAMTLS_FEATURE` pasan a ser
 explícitas: el servidor las necesita y antes llegaban a través de las opciones quitadas.
-También se quitan de `assets/camweb.ini` las secciones `[internet services]` y
-`[dyndns manager]`; si se recuperan esas opciones, hay que recuperarlas del historial de git.
+También se quitan, y para recuperarlos hay que buscarlos en el historial de git:
+- de `assets/camweb.ini`, la sección `[internet services]`
+  (`APPFLOW_CFG_INTERNETSERVICES_FEATURE`) y la `[dyndns manager]`
+  (`APPFLOW_CFG_DYNDNSMANAGER_FEATURE`);
+- de `Sources/CamWeb.cpp` y `CamWeb.h`, los `#include` y la declaración de esos módulos, que
+  solo hacen falta si camweb vuelve a usar sus clases.
 
 ## Por qué
 Evita arreglar en GEN algo que el servidor no necesita. La página también se puede abrir
