@@ -1,6 +1,7 @@
 ---
 name: subir
-description: Prueba, revisa con un subagente y sube la rama actual de camweb con un pull request, previa confirmación del usuario. Usar solo cuando el usuario pida subir (o hacer push), aunque lo diga con otras palabras; nunca por iniciativa propia.
+description: Prueba, revisa con un subagente y sube la rama actual de camweb con un pull request, previa confirmación del usuario.
+disable-model-invocation: true
 ---
 
 # Subir a GitHub
