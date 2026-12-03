@@ -14,7 +14,7 @@ Ejecutar desde la raíz del repo, en este orden. Anotar el resultado de cada pas
    - Si falta Chromium: `npx playwright install chromium`.
    - Contra el servidor real (opcional, con camweb arrancado): `CAMWEB_URL=https://127.0.0.1:8080 npx playwright test`.
 3. **Hooks**: `fallos=0; for t in Tests/Hooks/test_*.py; do python3 "$t" || { echo "FALLO: $t"; fallos=$((fallos+1)); }; done; echo "Ficheros con fallos: $fallos"`. Un fichero falla si su código de salida no es 0.
-4. **Integración**: si existe `Tests/Integration/`, compilarla y ejecutarla.
+4. **Integración**: con camweb compilado y sin otro camweb abierto, ejecutar cada `Tests/Integration/test_*.py` con `python3`. Un fichero falla si su código de salida no es 0. Si hay apps GEN de integración, compilarlas y ejecutarlas.
 
 ## Resumen
 Mostrar una tabla con una fila por paso: OK, FALLO u OMITIDO, el número de tests y los warnings. Si hay fallos, incluir el error relevante, sin volcar el log entero.

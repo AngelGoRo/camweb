@@ -17,7 +17,7 @@ Visor de las cámaras Securitas Direct de casa, en C++ con GEN Framework. Es un 
 
 ## Tests
 - Toda funcionalidad nueva lleva tests; cada bug corregido, un test que lo reproduzca.
-- C++: apps GEN aparte. `Tests/UnitTests/` (`unittests_camweb`, la ejecuta la fase TEST) y `Tests/Integration/` (a mano).
+- C++: apps GEN aparte. `Tests/UnitTests/` (`unittests_camweb`, la ejecuta la fase TEST) y `Tests/Integration/` (a mano). Excepción: lo que exige arrancar camweb entero se prueba en Python, en `Tests/Integration/`.
 - Web: Playwright en `Tests/Web/`. Hooks: Python en `Tests/Hooks/`. compile.sh no los ejecuta (`docs/decisiones/02-tests-de-web-y-hooks-fuera-de-gen.md`).
 - Sin cámaras reales, Internet ni credenciales: datos simulados.
 - Ejecutar todo: `/probar`.
@@ -31,7 +31,7 @@ Visor de las cámaras Securitas Direct de casa, en C++ con GEN Framework. Es un 
 
 ## Git
 - Nunca commit en `main` (lo bloquea el hook; `docs/decisiones/01-todo-cambio-va-por-rama-y-pull-request.md`). Rama propia y PR.
-- Commit: `/commit`. Push: solo cuando el usuario lo pida, con `/subir`.
+- Commit: `/commit`. Push: solo si el usuario escribe `/subir`. Si lo pide con otras palabras, recordarle que lo escriba.
 - Sin `push --force` ni rebase de lo ya subido.
 
 ## Estilo
