@@ -4,9 +4,11 @@
 
 ## Contexto
 camweb se planteó como una sola app con interfaz web y Android. La compilación para
-ANDROID32 y ANDROID64 falla dentro de GEN: la parte gráfica 2D no encuentra
-`agg_color_gray.h` y `XLINUXConsole.cpp` usa `nl_langinfo`, que no existe en el NDK
-(las herramientas para compilar en Android).
+ANDROID32 y ANDROID64 falla dentro de GEN por dos motivos:
+- GEN para Android incluye siempre sus cabeceras gráficas, pero camweb no activa
+  `GRP_2D_FEATURE` y por eso no se encuentra `agg_color_gray.h`;
+- `XLINUXConsole.cpp` usa `nl_langinfo`, disponible desde Android API 26, y GEN compila
+  con API 24.
 
 ## Opciones consideradas
 - **Mantener Android en camweb:** un solo proyecto, pero hay que resolver antes los fallos
