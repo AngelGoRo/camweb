@@ -31,7 +31,7 @@ Visor de las cámaras Securitas Direct de casa, en C++ con GEN Framework. Es un 
 
 ## Git
 - Nunca commit en `main` (lo bloquea el hook; `docs/decisiones/01-todo-cambio-va-por-rama-y-pull-request.md`). Rama propia y PR.
-- Commit: `/commit`. Push: solo cuando el usuario lo pida, con `/subir`.
+- Commit: `/commit`. Push: solo cuando el usuario lo pida (aunque sea con otras palabras), siguiendo siempre la skill `subir`.
 - Sin `push --force` ni rebase de lo ya subido.
 
 ## Estilo
