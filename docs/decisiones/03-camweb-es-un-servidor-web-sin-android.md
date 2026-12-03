@@ -1,0 +1,28 @@
+# 03 — camweb es un servidor web y no se compila para Android
+
+**Fecha:** 2026-12-03 · **Estado:** aceptada
+
+## Contexto
+camweb se planteó como una sola app con interfaz web y Android. La compilación para
+ANDROID32 y ANDROID64 falla dentro de GEN: la parte gráfica 2D no encuentra
+`agg_color_gray.h` y `XLINUXConsole.cpp` usa `nl_langinfo`, que no existe en el NDK
+(las herramientas para compilar en Android).
+
+## Opciones consideradas
+- **Mantener Android en camweb:** un solo proyecto, pero hay que resolver antes los fallos
+  de GEN y arrastrar una parte gráfica que el servidor no usa.
+- **camweb solo como servidor web, y la app Android en otro proyecto:** cada parte queda más
+  sencilla, pero habrá dos proyectos que mantener.
+
+## Decisión
+camweb es solo un servidor que ofrece una página web. Más adelante se hará una app Android,
+en otro proyecto, que se conectará a camweb y mostrará sus datos.
+
+camweb sigue siendo una app de consola, sin los módulos gráficos de GEN. Aunque la página
+sea visual, quien la dibuja es el navegador; el servidor solo envía datos por la red.
+
+## Por qué
+Evita arreglar en GEN algo que el servidor no necesita. La página también se puede abrir
+desde el navegador del móvil, si el móvil puede conectarse al servidor.
+
+Coste: hasta que exista la otra app, no habrá app Android propia.

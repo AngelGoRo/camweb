@@ -1,6 +1,6 @@
 # CamWeb
 
-Visor de las cámaras Securitas Direct de casa, en C++ con GEN Framework. Una sola app: interfaz web (servidor web de GEN) y Android. Uso solo del dueño. Objetivo extra: aprender (ver «Aprendizaje»).
+Visor de las cámaras Securitas Direct de casa, en C++ con GEN Framework. Es un servidor (app de consola de GEN) que ofrece una página web; no abre ventanas ni usa los módulos gráficos de GEN. La app Android será otro proyecto que se conectará a él (`docs/decisiones/03-camweb-es-un-servidor-web-sin-android.md`). Uso solo del dueño. Objetivo extra: aprender (ver «Aprendizaje»).
 
 ## Ubicación
 - Repo: `proyectos/apps/camweb`; GEN: `proyectos/genframework` (carpetas hermanas).
@@ -12,9 +12,7 @@ Visor de las cámaras Securitas Direct de casa, en C++ con GEN Framework. Una so
 - `./compile.sh INTEL64 DEBUG` (fases CMAKE, COMPILE, TEST) · `./compile.sh COMPILE INTEL64 DEBUG camweb` (solo recompilar).
 - Binario: `CMake/Build/Linux/intel64/debug/camweb`. Log: `genframework/linux_outfile.log`. Servidor: `https://127.0.0.1:8080` (`curl -k`).
 - `listapp.txt`: apps y plataformas (`"ruta" "nombre" "PLATAFORMAS"`); las apps de tests se registran ahí.
-- Sin errores ni warnings nuevos en INTEL64, ANDROID32 y ANDROID64.
-- Android compila desde Linux (`./compile.sh ANDROID64 DEBUG`) y desde Windows.
-- Pendiente: camweb aún no compila para Android (`MainProcANDROID.cpp` de GEN necesita `GRP_2D_FEATURE`). Hasta resolverlo, avisar de que Android no está verificado.
+- Sin errores ni warnings nuevos en INTEL64.
 - Nada de APIs exclusivas de un sistema operativo: usar las clases de GEN (`XFactory`, `DIOFactory`…).
 
 ## Tests
