@@ -544,6 +544,9 @@ bool CAMWEB::KeyValidSecuences(int key)
 *---------------------------------------------------------------------------------------------------------------------*/
 bool CAMWEB::Show_WebServerConfig()
 {
+  if(!appwebserver)                   return false;
+  if(!appwebserver->GetWebServer())   return false;
+
   XSTRING string;
   XSTRING string2;
 
