@@ -25,7 +25,7 @@
     {
       "name": "1-windows-intel32",
       "displayName": "1 - Windows INTEL x32",
-      "description": "Equivalente al perfil 01 del CMakeSettings.json: Ninja, Debug, TARGET=INTEL32, entorno MSVC x86 sobre host x64. Seleccionar 'Local Machine' en el dropdown Target System.",
+      "description": "Ninja, Debug, TARGET=INTEL32, entorno MSVC x86 sobre host x64. Seleccionar 'Local Machine' en el dropdown Target System.",
       "inherits": "gen-base-debug-ninja",
       "binaryDir": "${sourceDir}/Build/Windows/intel32",
       "installDir": "${sourceDir}/Build/Windows/intel32",
@@ -62,7 +62,7 @@
     {
       "name": "2-windows-intel64",
       "displayName": "2 - Windows INTEL x64",
-      "description": "Equivalente al perfil 02 del CMakeSettings.json: Ninja, Debug, TARGET=INTEL64, entorno MSVC x64 sobre host x64. Seleccionar 'Local Machine' en el dropdown Target System.",
+      "description": "Ninja, Debug, TARGET=INTEL64, entorno MSVC x64 sobre host x64. Seleccionar 'Local Machine' en el dropdown Target System.",
       "inherits": "gen-base-debug-ninja",
       "binaryDir": "${sourceDir}/Build/Windows/intel64",
       "installDir": "${sourceDir}/Build/Windows/intel64",
@@ -99,7 +99,7 @@
     {
       "name": "3-linux-intel64",
       "displayName": "3 - Linux INTEL x64",
-      "description": "Equivalente al perfil 03 del CMakeSettings.json (Ninja, Debug, TARGET=INTEL64). Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas (incluida ../../../genframework/) accediendola via /mnt/.",
+      "description": "Ninja, Debug, TARGET=INTEL64. Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas (incluida ../../../genframework/) accediendola via /mnt/.",
       "inherits": "gen-base-debug-ninja",
       "binaryDir": "${sourceDir}/Build/Linux/intel64",
       "installDir": "${sourceDir}/Build/Linux/intel64",
@@ -122,7 +122,7 @@
     {
       "name": "4-linux-arm64",
       "displayName": "4 - Linux ARM x64",
-      "description": "Equivalente al perfil 04 del CMakeSettings.json (Ninja, Debug, TARGET=ARM64). Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas accediendola via /mnt/.",
+      "description": "Ninja, Debug, TARGET=ARM64. Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas accediendola via /mnt/.",
       "inherits": "gen-base-debug-ninja",
       "binaryDir": "${sourceDir}/Build/Linux/arm64",
       "installDir": "${sourceDir}/Build/Linux/arm64",
@@ -145,7 +145,7 @@
     {
       "name": "5-linux-arm",
       "displayName": "5 - Linux ARM",
-      "description": "Equivalente al perfil 05 del CMakeSettings.json (Ninja, Debug, TARGET=ARM). Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas accediendola via /mnt/.",
+      "description": "Ninja, Debug, TARGET=ARM. Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas accediendola via /mnt/.",
       "inherits": "gen-base-debug-ninja",
       "binaryDir": "${sourceDir}/Build/Linux/arm",
       "installDir": "${sourceDir}/Build/Linux/arm",
@@ -168,7 +168,7 @@
     {
       "name": "6-linux-rpi32",
       "displayName": "6 - Linux Raspberry Pi x32",
-      "description": "Equivalente al perfil 06 del CMakeSettings.json (Ninja, Debug, TARGET=RPI32). Depende de /usr/rpi/tools y /usr/rpi/sysroot dentro de WSL. Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas accediendola via /mnt/.",
+      "description": "Ninja, Debug, TARGET=RPI32. Depende de /usr/rpi/tools y /usr/rpi/sysroot dentro de WSL. Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas accediendola via /mnt/.",
       "inherits": "gen-base-debug-ninja",
       "binaryDir": "${sourceDir}/Build/Linux/rpi32",
       "installDir": "${sourceDir}/Build/Linux/rpi32",
@@ -191,7 +191,7 @@
     {
       "name": "7-linux-rpi64",
       "displayName": "7 - Linux Raspberry Pi x64",
-      "description": "Equivalente al perfil 07 del CMakeSettings.json (Ninja, Debug, TARGET=RPI64). Usa la logica ARM64 existente en GEN_Main_Compiler_Linux.cmake. Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas accediendola via /mnt/.",
+      "description": "Ninja, Debug, TARGET=RPI64. Usa la logica ARM64 existente en GEN_Main_Compiler_Linux.cmake. Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas accediendola via /mnt/.",
       "inherits": "gen-base-debug-ninja",
       "binaryDir": "${sourceDir}/Build/Linux/rpi64",
       "installDir": "${sourceDir}/Build/Linux/rpi64",
