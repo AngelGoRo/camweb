@@ -99,7 +99,7 @@
     {
       "name": "3-linux-intel64",
       "displayName": "3 - Linux INTEL x64",
-      "description": "Equivalente al perfil 03 del CMakeSettings.json (Ninja, Debug, TARGET=INTEL64). Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas (incluida ../../../../Common/) accediendola via /mnt/.",
+      "description": "Equivalente al perfil 03 del CMakeSettings.json (Ninja, Debug, TARGET=INTEL64). Seleccionar 'WSL: <distro>' en el dropdown Target System. forceWSL1Toolset evita la copia rsync para preservar la estructura de carpetas (incluida ../../../genframework/) accediendola via /mnt/.",
       "inherits": "gen-base-debug-ninja",
       "binaryDir": "${sourceDir}/Build/Linux/intel64",
       "installDir": "${sourceDir}/Build/Linux/intel64",
