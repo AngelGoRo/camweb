@@ -28,6 +28,9 @@ ahora: X11 (ventanas), ping, IP pública, comprobación de conexiones, hora por 
 y DynDNS. Quedan comentadas para poder recuperarlas, salvo X11, que se pone a `OFF` porque
 GEN la activa por su cuenta. `DIO_WEBCLIENT_FEATURE` y `DIO_STREAMTLS_FEATURE` pasan a ser
 explícitas: el servidor las necesita y antes llegaban a través de las opciones quitadas.
+`APPFLOW_EXTENDED_INTERNETSTATUS_FEATURE` (el estado de Internet en la consola) también queda
+comentada: si se recupera, GEN vuelve a activar la IP pública y los servicios de Internet.
+
 También se quitan, y para recuperarlos hay que buscarlos en el historial de git:
 - de `assets/camweb.ini`, la sección `[internet services]`
   (`APPFLOW_CFG_INTERNETSERVICES_FEATURE`) y la `[dyndns manager]`

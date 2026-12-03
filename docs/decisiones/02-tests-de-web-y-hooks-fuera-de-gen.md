@@ -35,3 +35,8 @@ parecido al uso real (web y WebView de Android) sin depender de nada externo en 
 
 Coste: requiere Node.js y las bibliotecas de Chromium en la máquina de desarrollo, pero no
 afecta a la compilación de la app ni a Android.
+
+## Ampliación (2026-12-03)
+Lo que exige arrancar camweb entero, como un cierre inesperado, se prueba también en Python, en
+`Tests/Integration/`. Un test escrito en C++ dentro de GEN no puede observar desde fuera que
+el proceso se cierra de golpe. Estos tests los ejecuta la skill `probar` y solo funcionan en Linux.
