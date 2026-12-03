@@ -24,6 +24,9 @@ import unittest
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BINARIO = os.path.join(RAIZ, "CMake", "Build", "Linux", "intel64", "debug", "camweb")
 
+# Código con el que camweb termina al salir con ESC (APPFLOWBASE_EXITTYPE_BY_USER de GEN).
+SALIDA_POR_USUARIO = 4
+
 
 class TestPuertoCero(unittest.TestCase):
 
@@ -32,7 +35,8 @@ class TestPuertoCero(unittest.TestCase):
 
     with tempfile.TemporaryDirectory() as carpeta:
       shutil.copy(BINARIO, carpeta)
-      shutil.copytree(os.path.join(RAIZ, "assets"), os.path.join(carpeta, "assets"))
+      shutil.copytree(os.path.join(RAIZ, "assets"), os.path.join(carpeta, "assets"),
+                      ignore=shutil.ignore_patterns("*.local.ini", "private", "*.log"))
       ini = os.path.join(carpeta, "assets", "camweb.ini")
       with open(ini, encoding="utf-8", newline="") as f:
         texto, cambios = re.subn(r"(?m)^port=\d+", "port=0", f.read())
@@ -47,36 +51,39 @@ class TestPuertoCero(unittest.TestCase):
                                  stderr=esclavo, start_new_session=True, env={**os.environ, "TERM": "xterm"})
       os.close(esclavo)
       try:
-        # 5 s de espera inicial de camweb y varias actualizaciones de la pantalla.
-        salida = self.leer(maestro, proceso, 12)
+        # Espera a que muestre el estado y, después, a varias actualizaciones de la pantalla.
+        salida = self.leer(maestro, proceso, 30, hasta=b"WebSocket")
+        self.leer(maestro, proceso, 4)
         self.assertIsNone(proceso.poll(), "camweb se cerró solo (código %s)" % proceso.poll())
         self.assertIn(b"WebSocket", salida, "No llegó a mostrar el estado")
 
         os.write(maestro, b"\x1b")
         self.leer(maestro, proceso, 15)
         self.assertIsNotNone(proceso.poll(), "No se cerró con ESC")
-        self.assertGreaterEqual(proceso.poll(), 0, "Se cerró por un fallo")
+        self.assertEqual(proceso.poll(), SALIDA_POR_USUARIO, "No se cerró con normalidad")
       finally:
         if proceso.poll() is None:
           proceso.kill()
         proceso.wait()
         os.close(maestro)
 
-  def leer(self, maestro, proceso, segundos):
+  def leer(self, maestro, proceso, segundos, hasta=None):
+    """Lee la pantalla hasta que pase el tiempo, se cierre camweb o aparezca el texto."""
     salida = b""
     fin = time.time() + segundos
     while time.time() < fin and proceso.poll() is None:
+      if hasta and hasta in salida:
+        break
       if select.select([maestro], [], [], 0.2)[0]:
         try:
           salida += os.read(maestro, 65536)
         except OSError:
+          # La terminal se cierra justo antes de que termine el proceso.
+          try:
+            proceso.wait(timeout=2)
+          except subprocess.TimeoutExpired:
+            pass
           break
-    if proceso.poll() is None and time.time() >= fin:
-      return salida
-    try:
-      proceso.wait(timeout=2)
-    except subprocess.TimeoutExpired:
-      pass
     return salida
 
 
