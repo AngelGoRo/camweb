@@ -39,6 +39,8 @@
 #endif
 
 #include "XFactory.h"
+#include "XFile.h"
+#include "XBuffer.h"
 #include "XDir.h"
 #include "XPath.h"
 #include "XPathsManager.h"
@@ -65,14 +67,14 @@ namespace TEST_CAMWEB_CFG
 /**-------------------------------------------------------------------------------------------------------------------
 *
 * @fn         bool GetRoot(XPATH& xpathroot)
-* @brief      Gets the root path and checks that it is Tests/UnitTests/assets. GEN keeps the deepest "assets" folder
+* @brief      Gets the root path and checks that it contains Tests/UnitTests/assets. GEN keeps the deepest "assets" folder
 *             above the executable: if Tests/UnitTests/assets disappeared, it would silently take camweb/assets and
 *             the relative paths of these tests would point outside the repository.
 * @ingroup    TESTS
 *
 * @param[out] xpathroot : root path.
 *
-* @return     bool : true if the root path is Tests/UnitTests/assets.
+* @return     bool : true if the root path contains Tests/UnitTests/assets.
 *
 * --------------------------------------------------------------------------------------------------------------------*/
 static bool GetRoot(XPATH& xpathroot)
@@ -98,7 +100,7 @@ static bool GetRoot(XPATH& xpathroot)
 * --------------------------------------------------------------------------------------------------------------------*/
 class CAMWEBCFGFIXTURE : public ::testing::Test
 {
-  protected:
+  public:
 
     void SetUp() override
     {
@@ -110,6 +112,40 @@ class CAMWEBCFGFIXTURE : public ::testing::Test
       CAMWEB_CFG::DelInstance();
     }
 };
+
+
+/**-------------------------------------------------------------------------------------------------------------------
+*
+* @fn         bool ReadFile(XPATH& xpath, XBUFFER& content)
+* @brief      Reads a whole file, read only.
+* @ingroup    TESTS
+*
+* @param[in]  xpath   : path of the file.
+* @param[out] content : bytes of the file.
+*
+* @return     bool : true if the file has been read.
+*
+* --------------------------------------------------------------------------------------------------------------------*/
+static bool ReadFile(XPATH& xpath, XBUFFER& content)
+{
+  XFILE* xfile = GEN_XFACTORY.Create_File();
+  if(!xfile) return false;
+
+  bool status = xfile->Open(xpath, true);
+  if(status)
+    {
+      XDWORD size = (XDWORD)xfile->GetSize();
+
+      status = content.Resize(size);
+      if(status && size) status = xfile->Read(content.Get(), size);
+
+      xfile->Close();
+    }
+
+  GEN_XFACTORY.Delete_File(xfile);
+
+  return status;
+}
 
 
 /**-------------------------------------------------------------------------------------------------------------------
@@ -228,6 +264,53 @@ TEST_F(CAMWEBCFGFIXTURE, LoadsWebServerSection)
   EXPECT_TRUE(cfg.WebServer_IsAuthenticatedAccess());
   EXPECT_EQ(0, cfg.WebServer_GetLocalAddress()->Compare(NL("127.0.0.1")));
   EXPECT_EQ(0, cfg.WebServer_GetPassword()->Compare(NL("contrasena_de_prueba")));
+  EXPECT_EQ(0, cfg.WebServer_GetLogin()->Compare(NL("usuario_de_prueba")));
+  #ifdef DIO_STREAMTLS_ACTIVE
+  EXPECT_EQ(0, cfg.WebServer_GetPrivateKeyPassword()->Compare(NL("clave_de_prueba")));
+  #endif
+}
+
+
+/**-------------------------------------------------------------------------------------------------------------------
+*
+* @fn         TEST_F(CAMWEBCFGFIXTURE, LoadCopyKeepsOriginalAndCleansUp)
+* @brief      LoadCopy() does not change the original ini file (GEN rewrites the file it loads) and deletes its
+*             temporary directory.
+* @ingroup    TESTS
+*
+* @return     void : does not return anything.
+*
+* --------------------------------------------------------------------------------------------------------------------*/
+TEST_F(CAMWEBCFGFIXTURE, LoadCopyKeepsOriginalAndCleansUp)
+{
+  XPATH   xpathroot;
+  XPATH   xpathoriginal;
+  XPATH   xpathdirtmp;
+  XBUFFER before;
+  XBUFFER after;
+
+  ASSERT_TRUE(GetRoot(xpathroot));
+
+  xpathoriginal = xpathroot;
+  xpathoriginal.Slash_Add();
+  xpathoriginal.Add(UNITTESTS_CAMWEB_CFG_REPOSITORYINI);
+
+  xpathdirtmp = xpathroot;
+  xpathdirtmp.Slash_Add();
+  xpathdirtmp.Add(UNITTESTS_CAMWEB_CFG_DIRECTORYTMP);
+
+  ASSERT_TRUE(ReadFile(xpathoriginal, before));
+  ASSERT_FALSE(before.IsEmpty());
+
+  ASSERT_TRUE(LoadCopy(CAMWEB_CFG::GetInstance(false), UNITTESTS_CAMWEB_CFG_REPOSITORYINI));
+
+  ASSERT_TRUE(ReadFile(xpathoriginal, after));
+  EXPECT_TRUE(before.Compare(after));
+
+  XDIR* xdir = GEN_XFACTORY.Create_Dir();
+  ASSERT_TRUE(xdir != NULL);
+  EXPECT_FALSE(xdir->Exist(xpathdirtmp));
+  GEN_XFACTORY.Delete_Dir(xdir);
 }
 
 
