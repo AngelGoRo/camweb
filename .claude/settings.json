@@ -11,6 +11,17 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/pruebas_al_terminar.py\"",
+            "timeout": 900
+          }
+        ]
+      }
     ]
   }
 }
