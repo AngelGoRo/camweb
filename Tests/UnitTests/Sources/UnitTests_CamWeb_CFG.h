@@ -32,9 +32,8 @@
 
 /*---- DEFINES & ENUMS  ----------------------------------------------------------------------------------------------*/
 
-#define UNITTESTS_CAMWEB_CFG_CLASSNAME            TEST_CAMWEB_CFG
-
-#define UNITTESTS_CAMWEB_CFG_DIRECTORYTMP         NL("tmp")                              // inside Tests/UnitTests/assets
+#define UNITTESTS_CAMWEB_CFG_ROOT                 NL("Tests/UnitTests/assets")           // expected end of the root path
+#define UNITTESTS_CAMWEB_CFG_DIRECTORYTMP         NL("unittests_camweb_cfg_tmp")         // inside the root; in .gitignore
 #define UNITTESTS_CAMWEB_CFG_NAMEFILETMP          NL("unittests_camweb_copy.ini")
 #define UNITTESTS_CAMWEB_CFG_NAMEFILEWEBSERVER    NL("unittests_camweb_webserver.ini")   // fixture in Tests/UnitTests/assets
 #define UNITTESTS_CAMWEB_CFG_REPOSITORYINI        NL("../../../assets/camweb.ini")       // relative to Tests/UnitTests/assets

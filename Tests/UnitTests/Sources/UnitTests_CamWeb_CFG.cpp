@@ -64,6 +64,56 @@ namespace TEST_CAMWEB_CFG
 
 /**-------------------------------------------------------------------------------------------------------------------
 *
+* @fn         bool GetRoot(XPATH& xpathroot)
+* @brief      Gets the root path and checks that it is Tests/UnitTests/assets. GEN keeps the deepest "assets" folder
+*             above the executable: if Tests/UnitTests/assets disappeared, it would silently take camweb/assets and
+*             the relative paths of these tests would point outside the repository.
+* @ingroup    TESTS
+*
+* @param[out] xpathroot : root path.
+*
+* @return     bool : true if the root path is Tests/UnitTests/assets.
+*
+* --------------------------------------------------------------------------------------------------------------------*/
+static bool GetRoot(XPATH& xpathroot)
+{
+  if(!GEN_XPATHSMANAGER.GetPathOfSection(XPATHSMANAGERSECTIONTYPE_ROOT, xpathroot)) return false;
+
+  XPATH xpathnormalized;
+
+  xpathnormalized = xpathroot;
+  xpathnormalized.Slash_Normalize();
+
+  return (xpathnormalized.Find(UNITTESTS_CAMWEB_CFG_ROOT, false) != XSTRING_NOTFOUND);
+}
+
+
+/**-------------------------------------------------------------------------------------------------------------------
+*
+* @class      CAMWEBCFGFIXTURE
+* @brief      Fixture of the CAMWEB_CFG tests. CAMWEB_CFG is a singleton: TearDown() frees it even when an ASSERT ends
+*             the test early, so a failure does not leak memory or leave a used instance to the next test.
+* @ingroup    TESTS
+*
+* --------------------------------------------------------------------------------------------------------------------*/
+class CAMWEBCFGFIXTURE : public ::testing::Test
+{
+  protected:
+
+    void SetUp() override
+    {
+      CAMWEB_CFG::DelInstance();
+    }
+
+    void TearDown() override
+    {
+      CAMWEB_CFG::DelInstance();
+    }
+};
+
+
+/**-------------------------------------------------------------------------------------------------------------------
+*
 * @fn         bool LoadCopy(CAMWEB_CFG& cfg, XCHAR* relativepath)
 * @brief      Loads into cfg a copy of an ini file. The copy is needed because XFILECFG::Load() opens the file for
 *             writing and XFILEINI::Close() writes it back (and creates it if it does not exist): loading the
@@ -79,15 +129,15 @@ namespace TEST_CAMWEB_CFG
 * --------------------------------------------------------------------------------------------------------------------*/
 static bool LoadCopy(CAMWEB_CFG& cfg, XCHAR* relativepath)
 {
-  XDIR* xdir = GEN_XFACTORY.Create_Dir();
-  if(!xdir) return false;
-
   XPATH xpathroot;
   XPATH xpathsource;
   XPATH xpathdirtmp;
   XPATH xpathcopy;
 
-  GEN_XPATHSMANAGER.GetPathOfSection(XPATHSMANAGERSECTIONTYPE_ROOT, xpathroot);
+  if(!GetRoot(xpathroot)) return false;          // never create anything outside Tests/UnitTests/assets
+
+  XDIR* xdir = GEN_XFACTORY.Create_Dir();
+  if(!xdir) return false;
 
   xpathsource = xpathroot;
   xpathsource.Slash_Add();
@@ -120,7 +170,24 @@ static bool LoadCopy(CAMWEB_CFG& cfg, XCHAR* relativepath)
 
 /**-------------------------------------------------------------------------------------------------------------------
 *
-* @fn         TEST(UNITTESTS_CAMWEB_CFG_CLASSNAME, DefaultWebServerValues)
+* @fn         TEST_F(CAMWEBCFGFIXTURE, RootIsUnitTestsAssets)
+* @brief      The tests work in Tests/UnitTests/assets and not in camweb/assets (see GetRoot).
+* @ingroup    TESTS
+*
+* @return     void : does not return anything.
+*
+* --------------------------------------------------------------------------------------------------------------------*/
+TEST_F(CAMWEBCFGFIXTURE, RootIsUnitTestsAssets)
+{
+  XPATH xpathroot;
+
+  EXPECT_TRUE(GetRoot(xpathroot)) << "root path: " << xpathroot.Get();
+}
+
+
+/**-------------------------------------------------------------------------------------------------------------------
+*
+* @fn         TEST_F(CAMWEBCFGFIXTURE, DefaultWebServerValues)
 * @brief      Without an ini file (CAMWEB_CFG::DoDefault), the web server listens on port 8080, without
 *             authentication and without password. Documents today's behaviour: the password fix will change it.
 * @ingroup    TESTS
@@ -128,7 +195,7 @@ static bool LoadCopy(CAMWEB_CFG& cfg, XCHAR* relativepath)
 * @return     void : does not return anything.
 *
 * --------------------------------------------------------------------------------------------------------------------*/
-TEST(UNITTESTS_CAMWEB_CFG_CLASSNAME, DefaultWebServerValues)
+TEST_F(CAMWEBCFGFIXTURE, DefaultWebServerValues)
 {
   CAMWEB_CFG& cfg = CAMWEB_CFG::GetInstance(false);
 
@@ -139,21 +206,19 @@ TEST(UNITTESTS_CAMWEB_CFG_CLASSNAME, DefaultWebServerValues)
   EXPECT_FALSE(cfg.WebServer_IsAuthenticatedAccess());
   EXPECT_TRUE(cfg.WebServer_GetPassword()->IsEmpty());
   EXPECT_TRUE(cfg.WebServer_GetLocalAddress()->IsEmpty());
-
-  CAMWEB_CFG::DelInstance();
 }
 
 
 /**-------------------------------------------------------------------------------------------------------------------
 *
-* @fn         TEST(UNITTESTS_CAMWEB_CFG_CLASSNAME, LoadsWebServerSection)
+* @fn         TEST_F(CAMWEBCFGFIXTURE, LoadsWebServerSection)
 * @brief      CAMWEB_CFG reads the [webserver] section of an ini file (fixture with known values, none of them real).
 * @ingroup    TESTS
 *
 * @return     void : does not return anything.
 *
 * --------------------------------------------------------------------------------------------------------------------*/
-TEST(UNITTESTS_CAMWEB_CFG_CLASSNAME, LoadsWebServerSection)
+TEST_F(CAMWEBCFGFIXTURE, LoadsWebServerSection)
 {
   CAMWEB_CFG& cfg = CAMWEB_CFG::GetInstance(false);
 
@@ -163,31 +228,33 @@ TEST(UNITTESTS_CAMWEB_CFG_CLASSNAME, LoadsWebServerSection)
   EXPECT_TRUE(cfg.WebServer_IsAuthenticatedAccess());
   EXPECT_EQ(0, cfg.WebServer_GetLocalAddress()->Compare(NL("127.0.0.1")));
   EXPECT_EQ(0, cfg.WebServer_GetPassword()->Compare(NL("contrasena_de_prueba")));
-
-  CAMWEB_CFG::DelInstance();
 }
 
 
 /**-------------------------------------------------------------------------------------------------------------------
 *
-* @fn         TEST(UNITTESTS_CAMWEB_CFG_CLASSNAME, RepositoryIniIsSafe)
-* @brief      The repository assets/camweb.ini follows the CLAUDE.md security rules: it listens only on 127.0.0.1
-*             and has no password (real values go in camweb.local.ini, which is not in the repository).
+* @fn         TEST_F(CAMWEBCFGFIXTURE, RepositoryIniIsSafe)
+* @brief      The repository assets/camweb.ini follows the CLAUDE.md security rules: it listens only on 127.0.0.1,
+*             without authentication, and has no login or passwords (real values go in camweb.local.ini, which is
+*             not in the repository).
 * @ingroup    TESTS
 *
 * @return     void : does not return anything.
 *
 * --------------------------------------------------------------------------------------------------------------------*/
-TEST(UNITTESTS_CAMWEB_CFG_CLASSNAME, RepositoryIniIsSafe)
+TEST_F(CAMWEBCFGFIXTURE, RepositoryIniIsSafe)
 {
   CAMWEB_CFG& cfg = CAMWEB_CFG::GetInstance(false);
 
   ASSERT_TRUE(LoadCopy(cfg, UNITTESTS_CAMWEB_CFG_REPOSITORYINI));
 
   EXPECT_EQ(0, cfg.WebServer_GetLocalAddress()->Compare(NL("127.0.0.1")));
+  EXPECT_FALSE(cfg.WebServer_IsAuthenticatedAccess());
+  EXPECT_TRUE(cfg.WebServer_GetLogin()->IsEmpty());
   EXPECT_TRUE(cfg.WebServer_GetPassword()->IsEmpty());
-
-  CAMWEB_CFG::DelInstance();
+  #ifdef DIO_STREAMTLS_ACTIVE
+  EXPECT_TRUE(cfg.WebServer_GetPrivateKeyPassword()->IsEmpty());
+  #endif
 }
 
 

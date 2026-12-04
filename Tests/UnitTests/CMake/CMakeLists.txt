@@ -6,6 +6,10 @@
 # Las opciones de GEN deben coincidir con las de CMake/CMakeLists.txt de camweb:
 # las fuentes de camweb que se prueban se compilan aquí con las mismas opciones.
 # Si se cambia una opción allí, cambiarla también aquí.
+#
+# No se copia add_definitions(-DAPPFLOW_CFG=CAMWEB_CFG::GetInstance()): solo lo usa
+# CamWeb.cpp, que no se compila aquí, y los tests crean CAMWEB_CFG sin leer ningún ini
+# (GetInstance(false)) para no reescribir assets/camweb.ini.
 # --------------------------------------------------------------------
 
 cmake_minimum_required(VERSION 3.16.0)

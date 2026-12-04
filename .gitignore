@@ -30,3 +30,6 @@ Tests/Web/playwright-report/
 
 # Permisos locales de Claude Code: personales, y cambiarían la huella del hook de Stop
 .claude/settings.local.json
+
+# Copia temporal de los tests unitarios C++ (se borra al terminar; queda si el proceso se cae)
+Tests/UnitTests/assets/unittests_camweb_cfg_tmp/
