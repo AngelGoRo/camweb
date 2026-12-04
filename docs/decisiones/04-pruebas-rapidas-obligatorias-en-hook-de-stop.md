@@ -31,7 +31,8 @@ Un cambio pequeño tarda unos 12 s en total.
 
 Inconvenientes:
 - Los turnos con cambios de código tardan más. Un cambio en una cabecera muy usada puede
-  recompilar mucho; el timeout del hook es de 900 s.
+  recompilar mucho. Los pasos tienen 840 s en total; al pasarse se matan con sus procesos
+  hijos (ninja, node), y el hook termina antes de su timeout de 900 s.
 - Un warning de un fichero que no se recompila no se vuelve a ver. Por eso `/subir` sigue
   pasando `/probar`, que compila desde cero e incluye integración. Un hook de Stop tampoco
   impide un push a mitad de turno.
