@@ -1,1 +1,2 @@
 "."                                               "camweb"                      "INTEL64"
+"Tests/UnitTests"                                 "unittests_camweb"            "INTEL64"
