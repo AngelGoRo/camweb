@@ -4,7 +4,7 @@ Visor de las cámaras Securitas Direct de casa, en C++ con GEN Framework. Es un 
 
 ## Ubicación
 - Repo: `proyectos/apps/camweb`; GEN: `proyectos/genframework` (carpetas hermanas).
-- Rutas relativas a GEN en `CMake/CMakeLists.txt` (`GEN_DIRECTORY "../../../genframework"`) y `compile.sh`. Si se mueve algo, actualizar ambas.
+- Rutas relativas a GEN en `CMake/CMakeLists.txt` (`GEN_DIRECTORY "../../../genframework"`), `compile.sh` y `.claude/hooks/pruebas_al_terminar.py` (`RUTA_GEN`). Si se mueve algo, actualizar las tres.
 - No modificar GEN; si parece un bug, avisar.
 - `Sources/` código · `assets/` ini, idiomas, web, certificados de ejemplo · `CMake/` · `Tests/` · `docs/decisiones/`.
 
@@ -21,6 +21,7 @@ Visor de las cámaras Securitas Direct de casa, en C++ con GEN Framework. Es un 
 - Web: Playwright en `Tests/Web/`. Hooks: Python en `Tests/Hooks/`. compile.sh no los ejecuta (`docs/decisiones/02-tests-de-web-y-hooks-fuera-de-gen.md`).
 - Sin cámaras reales, Internet ni credenciales: datos simulados.
 - Ejecutar todo: `/probar`.
+- Al terminar cada turno, si cambió el código, el hook de Stop compila y pasa los tests rápidos (todo menos integración): `.claude/hooks/pruebas_al_terminar.py`.
 
 ## Seguridad
 - Nunca al repo: credenciales, tokens, IPs/URLs de casa, claves o certificados propios.

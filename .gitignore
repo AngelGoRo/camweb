@@ -27,3 +27,6 @@ assets/certificates/private/
 Tests/Web/node_modules/
 Tests/Web/test-results/
 Tests/Web/playwright-report/
+
+# Permisos locales de Claude Code: personales, y cambiarían la huella del hook de Stop
+.claude/settings.local.json
